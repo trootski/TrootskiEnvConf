@@ -37,7 +37,19 @@ function jwtd() {
 compinit -C
 
 
-source ~/.local/bin/antigen.zsh
+if command -v brew &>/dev/null; then
+  BREW_PATH=$(brew --prefix)
+  eval "$($BREW_PATH/bin/brew shellenv)"
+fi
+case `uname` in
+  Darwin)
+    source $BREW_PATH/share/antigen/antigen.zsh
+  ;;
+  Linux)
+    source /usr/share/zsh-antigen/antigen.zsh
+ ;;
+esac
+#source ~/.local/bin/antigen.zsh
 
 antigen use oh-my-zsh
 
@@ -58,7 +70,7 @@ zle -N edit-command-line
 bindkey '\C-x\C-e' edit-command-line
 bindkey \^U backward-kill-line
 
-export PATH="$HOME/.local/bin:$HOME/.local/ruby/bin:$(python3 -m site --user-base)/bin:$PATH"
+export PATH="$HOME/.local/bin:$HOME/.local/ruby/bin:$(python3 -m site --user-base)/bin:/usr/local/bin:/opt/homebrew/opt/libpq/bin:$PATH"
 export DYLD_LIBRARY_PATH="$HOME/.local/lib:$DYLD_LIBRARY_PATH"
 export SSL_CERT_FILE=~/.local/share/ca-bundle.pem
 export REQUESTS_CA_BUNDLE=~/.local/share/ca-bundle.pem
